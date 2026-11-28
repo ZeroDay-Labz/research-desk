@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeroday-labz.github.io/research-desk/sitemap.xml

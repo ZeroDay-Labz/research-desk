@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Desk: free desktop app for searching, collecting and reading scientific papers</title>
+<meta name="description" content="Research Desk is a free, open-source desktop app for scientific research. Search OpenAlex, PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar at once, build a local full-text library with projects, tags and Markdown notes, fetch and read open-access PDFs, clip web pages and export BibTeX, RIS, APA and MLA citations.">
+<meta name="keywords" content="research software, reference manager, literature review tool, scientific paper search, PubMed search app, arXiv desktop app, OpenAlex, Semantic Scholar, PDF reader for papers, citation manager, BibTeX export, Zotero alternative, Mendeley alternative, open source, Linux">
+<link rel="canonical" href="https://zeroday-labz.github.io/research-desk/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c6cf2">
+<link rel="icon" type="image/png" href="icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Research Desk">
+<meta property="og:title" content="Research Desk: search, collect and read scientific papers">
+<meta property="og:description" content="Free, open-source desktop workspace: federated search across six scholarly databases, a local full-text library, PDF reader, Markdown notes and citation export.">
+<meta property="og:url" content="https://zeroday-labz.github.io/research-desk/">
+<meta property="og:image" content="https://zeroday-labz.github.io/research-desk/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Research Desk: library view with papers, projects and tags">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research Desk: search, collect and read scientific papers">
+<meta name="twitter:description" content="Free, open-source desktop workspace for scientific research. Python + Qt, Linux.">
+<meta name="twitter:image" content="https://zeroday-labz.github.io/research-desk/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Research Desk",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Reference management",
+  "operatingSystem": "Linux",
+  "description": "Desktop workspace for scientific research: federated search across OpenAlex, PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar; a local full-text library with projects, tags and notes; open-access PDF reader; web clipping; BibTeX, RIS, APA and MLA export.",
+  "url": "https://zeroday-labz.github.io/research-desk/",
+  "downloadUrl": "https://github.com/ZeroDay-Labz/research-desk/releases/latest",
+  "codeRepository": "https://github.com/ZeroDay-Labz/research-desk",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "image": "https://zeroday-labz.github.io/research-desk/social-preview.png",
+  "screenshot": "https://zeroday-labz.github.io/research-desk/screenshots/library.png",
+  "softwareVersion": "0.1.0",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "ZeroDay-Labz", "url": "https://github.com/ZeroDay-Labz" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is Research Desk free?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Research Desk is free and open source under the MIT license. There is no account, subscription or telemetry."}},
+    {"@type": "Question", "name": "Which databases does Research Desk search?",
+     "acceptedAnswer": {"@type": "Answer", "text": "OpenAlex, PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar in parallel, plus DuckDuckGo for general web results. Results are merged, de-duplicated by DOI and title, and ranked with reciprocal rank fusion."}},
+    {"@type": "Question", "name": "Can Research Desk find free PDFs of papers?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It looks for legal open-access copies from the providers, arXiv, Europe PMC and, if you add an email in Settings, Unpaywall. Downloaded PDFs are text-indexed so you can search inside them."}},
+    {"@type": "Question", "name": "Where is my library stored?",
+     "acceptedAnswer": {"@type": "Answer", "text": "On your own computer, in a single SQLite database under ~/.local/share/ResearchDesk together with your PDFs."}},
+    {"@type": "Question", "name": "How is it different from Zotero or Mendeley?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Research Desk is built around discovery: one search box queries six scholarly databases at once and merges the results. It stores everything locally with full-text search over abstracts, PDF text and notes, and exports BibTeX and RIS so it works alongside those tools."}}
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0e0f17; --surface:#161826; --border:#262a3d; --text:#f3f2ff; --text2:#b9b7d6; --muted:#7f7d9c; --accent:#7c6cf2; --accent2:#3ecf8e; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.6 Inter, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: radial-gradient(1200px 500px at 10% -10%, #2a2266 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #10302e 0%, transparent 60%); padding: 72px 0 40px; text-align:center; }
+  .logo { width:88px; height:88px; border-radius:22px; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height:1.1; margin: 18px 0 12px; letter-spacing:-0.02em; }
+  .lede { color: var(--text2); font-size: 1.25rem; max-width: 760px; margin: 0 auto 28px; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding: 12px 22px; border-radius: 12px; text-decoration:none; font-weight:600; border:1px solid var(--border); color:var(--text); background: var(--surface); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin: 26px 0 0; padding:0; list-style:none; }
+  .chips li { background: rgba(124,108,242,.16); color:#cfc8ff; padding: 4px 14px; border-radius: 999px; font-size: .9rem; font-weight:600; }
+  .shot { margin: 44px auto 0; max-width: 1040px; border-radius: 16px; border:1px solid #3a3470; box-shadow: 0 30px 80px rgba(0,0,0,.55); width:100%; height:auto; display:block; }
+  section { padding: 64px 0; }
+  h2 { font-size: 2rem; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .sub { color: var(--text2); margin: 0 0 32px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border:1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin:0; color: var(--text2); font-size: .97rem; }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; border-radius: 12px; border:1px solid var(--border); display:block; }
+  figcaption { color: var(--muted); font-size: .92rem; margin-top: 8px; }
+  pre { background:#0a0b12; border:1px solid var(--border); border-radius: 12px; padding: 18px; overflow:auto; font-size: .95rem; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  details { background: var(--surface); border:1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color: var(--text2); margin: 10px 0 0; }
+  footer { border-top:1px solid var(--border); color: var(--muted); padding: 28px 0 40px; font-size: .92rem; text-align:center; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="icon.png" alt="Research Desk logo" width="88" height="88">
+    <h1>Research Desk</h1>
+    <p class="lede">A free, open-source desktop workspace for scientific research. Search six scholarly databases at once, collect papers into projects, read open-access PDFs, take notes and export citations, all stored on your own computer.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/ZeroDay-Labz/research-desk/releases/latest">Download for Linux</a>
+      <a class="btn" href="https://github.com/ZeroDay-Labz/research-desk">View on GitHub</a>
+    </div>
+    <ul class="chips" aria-label="Supported databases">
+      <li>OpenAlex</li><li>PubMed</li><li>arXiv</li><li>Europe PMC</li><li>Crossref</li><li>Semantic Scholar</li>
+    </ul>
+    <img class="shot" src="screenshots/library.png" width="2880" height="1800" alt="Research Desk library view: projects and tags in the sidebar, a list of saved papers, and the abstract of the selected paper">
+  </div>
+</header>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a literature review needs, in one window</h2>
+    <p class="sub">From the first search to the finished bibliography.</p>
+    <div class="grid">
+      <div class="card"><h3>Federated scholarly search</h3><p>One query goes to OpenAlex, PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar in parallel. Results are de-duplicated by DOI and title and ranked with reciprocal rank fusion.</p></div>
+      <div class="card"><h3>Local full-text library</h3><p>SQLite with FTS5 and BM25 ranking over titles, authors, abstracts, extracted PDF text, notes and tags. Results filter as you type.</p></div>
+      <div class="card"><h3>Projects and tags</h3><p>Colour-coded projects with a research question, plus free-form tags and smart collections: starred, unread, with PDF, with notes.</p></div>
+      <div class="card"><h3>Open-access PDFs</h3><p>Finds legal free copies via provider links, arXiv, Europe PMC and Unpaywall, then opens them in the built-in reader with find-in-document.</p></div>
+      <div class="card"><h3>Markdown notes</h3><p>Notes per paper and per project with autosave, live preview and a findings / methods / questions template.</p></div>
+      <div class="card"><h3>Web clipping</h3><p>A built-in browser turns any article page into a library entry with clean full text, authors, DOI and journal.</p></div>
+      <div class="card"><h3>Citation export</h3><p>Copy or export BibTeX, RIS, APA and MLA for one paper, a selection, a project or the whole library.</p></div>
+      <div class="card"><h3>References and citations</h3><p>See what a paper cites and what cites it, and add any of them with one click.</p></div>
+      <div class="card"><h3>Private by design</h3><p>No account, no cloud and no telemetry. Your library is one file on your disk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Dark and light themes, a command palette, and a reader with notes beside the page.</p>
+    <div class="grid">
+      <figure><img loading="lazy" src="screenshots/search.png" width="2880" height="1800" alt="Federated search results for CRISPR off-target effects from five databases"><figcaption>Search five databases at once, merged into one ranked list.</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/reader.png" width="2880" height="1800" alt="Built-in PDF reader showing an arXiv paper with the notes pane"><figcaption>Read open-access PDFs with notes beside the page.</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/notes.png" width="2880" height="1800" alt="Project view with Markdown notes for a paper"><figcaption>Projects with their own sources and notes.</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/library-light.png" width="2880" height="1800" alt="Library in the light theme"><figcaption>Light theme.</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/palette.png" width="2880" height="1800" alt="Command palette with fuzzy search"><figcaption>Ctrl+K jumps to any action, project or paper.</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/browser.png" width="2880" height="1800" alt="Research browser start page with links to scholarly sites"><figcaption>Browse journals and clip pages into your library.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install on Linux</h2>
+    <p class="sub">Debian, Ubuntu, Mint, Pop!_OS, Fedora and other distributions. The first run sets everything up.</p>
+<pre><code>git clone https://github.com/ZeroDay-Labz/research-desk.git
+cd research-desk
+./run.sh                 # installs uv and Python deps on first run, then starts the app
+./install-launcher.sh    # optional: add Research Desk to your app menu</code></pre>
+    <p class="sub">Or download the source archive from the <a href="https://github.com/ZeroDay-Labz/research-desk/releases/latest">latest release</a>, unzip it and run <code>./run.sh</code>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>Is Research Desk free?</summary><p>Yes. It is free and open source under the MIT license, with no account, subscription or telemetry.</p></details>
+    <details><summary>Which databases does it search?</summary><p>OpenAlex, PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar in parallel, plus DuckDuckGo for general web results. Results are merged, de-duplicated by DOI and title, and ranked with reciprocal rank fusion.</p></details>
+    <details><summary>Can it find free PDFs of papers?</summary><p>It looks for legal open-access copies from the providers, arXiv, Europe PMC and, if you add an email in Settings, Unpaywall. Downloaded PDFs are text-indexed so you can search inside them.</p></details>
+    <details><summary>Where is my library stored?</summary><p>On your own computer, in a single SQLite database under <code>~/.local/share/ResearchDesk</code> together with your PDFs.</p></details>
+    <details><summary>How is it different from Zotero or Mendeley?</summary><p>Research Desk is built around discovery: one search box queries six scholarly databases at once and merges the results. It keeps everything local with full-text search over abstracts, PDF text and notes, and exports BibTeX and RIS so it works alongside those tools.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Research Desk is developed by <a href="https://github.com/ZeroDay-Labz">ZeroDay-Labz</a> · <a href="https://github.com/ZeroDay-Labz/research-desk">Source on GitHub</a> · MIT license</div>
+</footer>
+</body>
+</html>

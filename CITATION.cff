@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Research Desk in your research workflow, you can cite it as below."
+title: "Research Desk"
+abstract: >-
+  A desktop workspace for scientific research: federated search across OpenAlex,
+  PubMed, arXiv, Europe PMC, Crossref and Semantic Scholar with reciprocal rank
+  fusion, a local SQLite/FTS5 full-text library with projects, tags and notes,
+  open-access PDF discovery and reading, web clipping and citation export.
+type: software
+authors:
+  - name: "ZeroDay-Labz"
+repository-code: "https://github.com/ZeroDay-Labz/research-desk"
+url: "https://zeroday-labz.github.io/research-desk/"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-28"
+keywords:
+  - research software
+  - reference manager
+  - literature review
+  - scholarly search
+  - PySide6

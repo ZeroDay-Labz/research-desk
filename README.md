@@ -20,11 +20,20 @@
 </p>
 
 <p align="center">
+  <a href="https://zeroday-labz.github.io/research-desk/"><b>Website</b></a> ·
+  <a href="https://github.com/ZeroDay-Labz/research-desk/releases/latest"><b>Download</b></a> ·
+  <a href="#getting-started"><b>Install</b></a> ·
+  <a href="#how-it-works"><b>How it works</b></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/library.png" alt="Research Desk library: sidebar with collections, projects and tags, a list of saved papers, and the detail panel with abstract, tags and project membership" width="900">
 </p>
 
-No account, no cloud, no tracking. Research Desk talks directly to public scholarly APIs, identifies itself
-honestly, and keeps your library on your own disk.
+Think of it as a free, local-first research manager in the spirit of Zotero or Mendeley, built around
+*discovery*: one search box, six databases, one merged list. No account, no cloud, no tracking. Research Desk talks directly to public scholarly APIs, identifies itself
+honestly, and keeps your library on your own disk. It exports BibTeX and RIS, so it works alongside the tools
+you already use.
 
 ---
 
