@@ -81,9 +81,11 @@ class MainWindow(QMainWindow):
         self.pages = QStackedWidget()
         self.search_page = SearchPage(ctx)
         self.library_page = LibraryPage(ctx)
-        self.browser_page = BrowserPage(ctx)
+        # The browser (Chromium) is created on first use: faster startup, less memory
+        self._browser: BrowserPage | None = None
+        self._browser_slot = QWidget()
         self.reader_page = ReaderPage(ctx)
-        for page in (self.search_page, self.library_page, self.browser_page, self.reader_page):
+        for page in (self.search_page, self.library_page, self._browser_slot, self.reader_page):
             self.pages.addWidget(page)
         body.addWidget(self.pages, 1)
 
@@ -147,6 +149,7 @@ class MainWindow(QMainWindow):
             self.pages.setCurrentIndex(PAGE_SEARCH)
             QTimer.singleShot(0, self.search_page.focus_search)
         elif kind == "browser":
+            self.browser_page  # noqa: B018 - make sure it exists before showing it
             self.pages.setCurrentIndex(PAGE_BROWSER)
         elif kind == "collection":
             self.library_page.show_collection(value)
@@ -167,6 +170,17 @@ class MainWindow(QMainWindow):
     def _leave_reader(self) -> None:
         self.reader_page.leave()
         self.pages.setCurrentIndex(self._previous_page)
+
+    @property
+    def browser_page(self) -> BrowserPage:
+        if self._browser is None:
+            current = self.pages.currentIndex()
+            self._browser = BrowserPage(self.ctx)
+            self.pages.removeWidget(self._browser_slot)
+            self.pages.insertWidget(PAGE_BROWSER, self._browser)
+            self._browser_slot.deleteLater()
+            self.pages.setCurrentIndex(current)
+        return self._browser
 
     def open_browser(self, url: str) -> None:
         self.sidebar.select("browser")
@@ -421,7 +435,8 @@ class MainWindow(QMainWindow):
         self.qs.setValue("window/split_search", self.search_page.splitter.saveState())
         self.qs.setValue("window/split_library", self.library_page.splitter.saveState())
         self.qs.sync()
-        self.browser_page.shutdown()
+        if self._browser is not None:
+            self._browser.shutdown()
         super().closeEvent(e)
 
 

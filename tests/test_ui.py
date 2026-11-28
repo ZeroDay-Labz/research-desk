@@ -87,3 +87,12 @@ def test_palette_and_theme_toggle(window):
     window.toggle_theme()
     assert theme.palette.name != before
     window.toggle_theme()
+
+
+def test_browser_is_created_on_first_use(window):
+    assert window._browser is None
+    window.sidebar.select("browser")
+    assert window._browser is not None
+    assert window.pages.currentWidget() is window.browser_page
+    window.sidebar.select("search")
+    assert window.pages.currentIndex() == PAGE_SEARCH
